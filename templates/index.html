@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TalentAI | AI-Based Resume Ranking & Candidate Filtering Platform</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --accent: #22d3ee;
+      --success: #10b981;
+      --warning: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 15% 15%, rgba(99,102,241,0.18), transparent 45%),
+                  radial-gradient(circle at 85% 20%, rgba(34,211,238,0.12), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    /* Navbar */
+    header {
+      border-bottom: 1px solid rgba(51, 65, 85, 0.6);
+      backdrop-filter: blur(12px);
+      background: rgba(11, 17, 32, 0.8);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: #fff;
+      font-size: 0.95rem;
+    }
+    .nav-links { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+    }
+    .btn-ghost { background: transparent; color: var(--muted); border-color: var(--border); }
+    .btn-ghost:hover { color: var(--text); border-color: var(--primary); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #4338ca);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.35);
+    }
+    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.08); }
+
+    /* Hero */
+    .hero { padding: 72px 0 54px; text-align: center; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.14);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      color: #c7d2fe;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.8vw, 3.5rem);
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      max-width: 860px;
+      margin: 0 auto 18px;
+    }
+    .gradient-text {
+      background: linear-gradient(90deg, #818cf8, #22d3ee);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 720px;
+      margin: 0 auto 30px;
+    }
+    .hero-actions { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+
+    /* Stats strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin: 40px 0;
+    }
+    .stat-card {
+      background: rgba(17, 24, 39, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      text-align: left;
+    }
+    .stat-val { font-size: 1.55rem; font-weight: 800; color: var(--accent); }
+    .stat-label { font-size: 0.88rem; color: var(--muted); margin-top: 4px; }
+
+    /* Section Grid */
+    section { padding: 36px 0; }
+    .section-title { font-size: 1.65rem; font-weight: 700; margin-bottom: 8px; }
+    .section-sub { color: var(--muted); margin-bottom: 26px; max-width: 700px; }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: rgba(99, 102, 241, 0.7); }
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(99, 102, 241, 0.16);
+      color: #a5b4fc;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .card h3 { font-size: 1.08rem; margin-bottom: 8px; }
+    .card p { font-size: 0.92rem; color: var(--muted); }
+
+    /* AWS Stack Bar */
+    .aws-strip {
+      background: linear-gradient(135deg, rgba(30,41,59,0.8), rgba(17,24,39,0.95));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      margin-top: 16px;
+    }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .aws-badge {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      color: #67e8f9;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 48px;
+      padding: 24px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/" class="brand">
+        <span class="brand-badge">AI</span>
+        <span>TalentAI Resume Ranker</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/login" class="btn btn-ghost">Sign In</a>
+        <a href="/register" class="btn btn-primary">Get Started</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="pill">Flask + Boto3 + AWS DynamoDB + Amazon SNS + EC2</span>
+      <h1>
+        Automate Resume Screening with
+        <span class="gradient-text">AI Candidate Ranking</span>
+      </h1>
+      <p>
+        A cloud-ready recruitment platform that parses resumes in real time, extracts verified skills and experience,
+        ranks candidates against job descriptions, sends instant Amazon SNS alerts, and empowers recruiters with an interactive AI chatbot.
+      </p>
+      <div class="hero-actions">
+        <a href="/login" class="btn btn-primary">Launch Recruiter Dashboard</a>
+        <a href="/register" class="btn btn-ghost">Create Recruiter Account</a>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-val">0–100%</div>
+          <div class="stat-label">Weighted AI Candidate Match Score</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">4 Tables</div>
+          <div class="stat-label">Amazon DynamoDB NoSQL Schema</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">JWT + bcrypt</div>
+          <div class="stat-label">Zero-Trust Recruiter Authentication</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">Real-Time</div>
+          <div class="stat-label">Amazon SNS Shortlist Notifications</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Core Platform Capabilities</h2>
+      <p class="section-sub">
+        Built to eliminate repetitive manual resume screening while preserving transparency, cloud scalability, and candidate audit history.
+      </p>
+      <div class="card-grid">
+        <article class="card">
+          <div class="card-icon">01</div>
+          <h3>Automated Resume Parsing</h3>
+          <p>Extracts candidate name, email, phone, education, years of experience, and 50+ normalized technical skills from TXT, DOCX, PDF, or pasted resumes.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">02</div>
+          <h3>Objective AI Scoring & Filtering</h3>
+          <p>Scores candidates across required skills (50%), preferred skills (20%), experience fit (20%), and profile completeness (10%), with instant multi-criteria filters.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">03</div>
+          <h3>Centralized Upload History</h3>
+          <p>Every upload and evaluation is tracked in DynamoDB with S3 key references, timestamps, recruiter identity, and processing status.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">04</div>
+          <h3>Recruiter AI Chatbot</h3>
+          <p>Ask natural-language questions like "Who knows Python and AWS?" or "Compare top 2 candidates" directly from the dashboard.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="aws-strip">
+        <h2 class="section-title">AWS Cloud Architecture (Boto3 Powered)</h2>
+        <p style="color: var(--muted); max-width: 780px;">
+          Designed for seamless deployment on <strong>Amazon EC2</strong> using <strong>AWS IAM</strong> instance roles.
+          Automatically runs in local demo mode if AWS credentials are not yet attached, and switches cleanly to production AWS resources.
+        </p>
+        <div class="badge-row">
+          <span class="aws-badge">Amazon DynamoDB (4 Tables)</span>
+          <span class="aws-badge">Amazon SNS (Recruiter Alerts)</span>
+          <span class="aws-badge">AWS IAM / STS Identity</span>
+          <span class="aws-badge">Amazon S3 (Pre-Signed URLs)</span>
+          <span class="aws-badge">Amazon EC2 (Gunicorn + /health)</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      AI-Based Resume Ranking & Candidate Filtering Platform &bull; Built with Python Flask, HTML/CSS/JS & AWS Boto3
+    </div>
+  </footer>
+
+  <script>
+    // If already authenticated, surface quick jump to dashboard
+    if (localStorage.getItem("jwt_token")) {
+      const links = document.querySelector(".nav-links");
+      links.innerHTML = `
+        <a href="/dashboard" class="btn btn-primary">Open Dashboard</a>
+        <a href="/jobs" class="btn btn-ghost">Jobs & AWS</a>
+      `;
+    }
+  </script>
+</body>
+</html>

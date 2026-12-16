@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account | TalentAI Resume Ranker</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #6366f1;
+      --accent: #22d3ee;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 80% 15%, rgba(34,211,238,0.16), transparent 45%), var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 450px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .logo-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+    }
+    h1 { font-size: 1.55rem; margin-bottom: 6px; }
+    .sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 22px; }
+    .field { margin-bottom: 15px; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: #cbd5e1; }
+    input, select {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: var(--primary); }
+    .btn-primary {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(135deg, var(--primary), #4338ca);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .alert {
+      display: none;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+    }
+    .footer-link {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .footer-link a { color: #818cf8; text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="auth-card">
+    <a href="/" class="logo">
+      <span class="logo-badge">AI</span>
+      <span>TalentAI Platform</span>
+    </a>
+    <h1>Create Recruiter Account</h1>
+    <p class="sub">Register to upload resumes, manage job postings, and receive SNS alerts.</p>
+
+    <div id="errorBox" class="alert"></div>
+
+    <form id="registerForm">
+      <div class="field">
+        <label for="fullName">Full Name</label>
+        <input type="text" id="fullName" placeholder="e.g., Priya Nair" required />
+      </div>
+      <div class="field">
+        <label for="email">Work Email</label>
+        <input type="email" id="email" placeholder="priya@company.com" required />
+      </div>
+      <div class="field">
+        <label for="role">Recruiter Role</label>
+        <select id="role">
+          <option value="Technical Recruiter">Technical Recruiter</option>
+          <option value="Hiring Manager">Hiring Manager</option>
+          <option value="Talent Acquisition Lead">Talent Acquisition Lead</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="password">Password (min 6 characters)</label>
+        <input type="password" id="password" minlength="6" placeholder="Create a strong password" required />
+      </div>
+      <button type="submit" class="btn-primary" id="submitBtn">Create Account & Continue</button>
+    </form>
+
+    <div class="footer-link">
+      Already registered? <a href="/login">Sign in here</a>
+    </div>
+  </div>
+
+  <script>
+    const errorBox = document.getElementById("errorBox");
+    const submitBtn = document.getElementById("submitBtn");
+
+    document.getElementById("registerForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errorBox.style.display = "none";
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Creating account...";
+
+      try {
+        const res = await fetch("/api/auth/register", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            full_name: document.getElementById("fullName").value.trim(),
+            email: document.getElementById("email").value.trim(),
+            role: document.getElementById("role").value,
+            password: document.getElementById("password").value
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          errorBox.textContent = data.error || "Registration failed.";
+          errorBox.style.display = "block";
+          return;
+        }
+        localStorage.setItem("jwt_token", data.token);
+        localStorage.setItem("user_info", JSON.stringify(data.user));
+        window.location.href = "/dashboard";
+      } catch (err) {
+        errorBox.textContent = "Unable to reach Flask server.";
+        errorBox.style.display = "block";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Create Account & Continue";
+      }
+    });
+  </script>
+</body>
+</html>

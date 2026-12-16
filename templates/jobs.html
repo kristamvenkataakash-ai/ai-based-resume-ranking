@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jobs & AWS Console | TalentAI Resume Ranker</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #6366f1;
+      --accent: #22d3ee;
+      --success: #10b981;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+    a { color: inherit; text-decoration: none; }
+    header {
+      background: rgba(17, 24, 39, 0.9);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .topbar {
+      max-width: 1320px; margin: 0 auto; padding: 0 24px; height: 66px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+    .brand-badge {
+      width: 32px; height: 32px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: grid; place-items: center; font-weight: 800;
+    }
+    .nav-center { display: flex; gap: 8px; }
+    .nav-link { padding: 8px 14px; border-radius: 9px; font-size: 0.9rem; font-weight: 600; color: var(--muted); }
+    .nav-link.active, .nav-link:hover { background: var(--surface-2); color: var(--text); }
+
+    .container { max-width: 1320px; margin: 0 auto; padding: 24px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    @media (max-width: 960px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+    .panel-title { font-size: 1.12rem; font-weight: 700; margin-bottom: 14px; }
+    label { display: block; font-size: 0.82rem; font-weight: 600; color: #cbd5e1; margin-bottom: 6px; }
+    input, textarea {
+      width: 100%; padding: 10px 12px; border-radius: 9px;
+      border: 1px solid var(--border); background: #0f172a; color: var(--text);
+      font-size: 0.9rem; margin-bottom: 12px; font-family: inherit;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 15px; border-radius: 9px; font-weight: 600; font-size: 0.88rem;
+      cursor: pointer; border: 1px solid transparent;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), #4338ca); color: #fff; }
+    .btn-ghost { background: transparent; border-color: var(--border); color: var(--muted); }
+    .btn-danger { background: rgba(239,68,68,0.14); color: #fca5a5; border-color: rgba(239,68,68,0.3); }
+    .btn-sm { padding: 6px 10px; font-size: 0.8rem; }
+
+    .job-item {
+      background: #0f172a; border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px; margin-bottom: 12px;
+    }
+    .tag {
+      display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.75rem;
+      font-weight: 600; background: rgba(99,102,241,0.16); color: #c7d2fe; margin: 2px;
+    }
+    .status-row {
+      display: flex; justify-content: space-between; padding: 10px 0;
+      border-bottom: 1px solid rgba(51,65,85,0.6); font-size: 0.88rem; gap: 10px;
+    }
+    .pill-ok { color: #6ee7b7; font-weight: 700; }
+    .pill-warn { color: #fcd34d; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <a href="/" class="brand">
+        <span class="brand-badge">AI</span>
+        <span>TalentAI Ranker</span>
+      </a>
+      <nav class="nav-center">
+        <a href="/dashboard" class="nav-link">Dashboard & Ranking</a>
+        <a href="/jobs" class="nav-link active">Jobs & AWS Console</a>
+      </nav>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <a href="/health" target="_blank" class="btn btn-ghost btn-sm">EC2 /health</a>
+        <button id="logoutBtn" class="btn btn-ghost btn-sm">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid-2">
+      <!-- Left: Create & Manage Job Postings -->
+      <div>
+        <section class="panel">
+          <h2 class="panel-title">Create Job Role & AI Scoring Criteria</h2>
+          <form id="jobForm">
+            <label for="jobTitle">Job Title</label>
+            <input type="text" id="jobTitle" placeholder="e.g., Senior AWS DevOps Engineer" required />
+
+            <div style="display:grid;grid-template-columns:1fr 140px;gap:12px;">
+              <div>
+                <label for="jobDept">Department</label>
+                <input type="text" id="jobDept" value="Cloud Engineering" />
+              </div>
+              <div>
+                <label for="jobExp">Min Exp (yrs)</label>
+                <input type="number" id="jobExp" min="0" max="20" value="3" />
+              </div>
+            </div>
+
+            <label for="jobReqSkills">Required Skills (comma-separated, 50% weight)</label>
+            <input type="text" id="jobReqSkills" placeholder="Python, AWS, DynamoDB, Docker, Linux" required />
+
+            <label for="jobPrefSkills">Preferred Skills (comma-separated, 20% weight)</label>
+            <input type="text" id="jobPrefSkills" placeholder="SNS, IAM, Terraform, CI/CD" />
+
+            <label for="jobDesc">Role Description</label>
+            <textarea id="jobDesc" rows="3" placeholder="Brief description of responsibilities..."></textarea>
+
+            <button type="submit" class="btn btn-primary">Save Job to DynamoDB / Store</button>
+          </form>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel-title">Active Job Postings</h2>
+          <div id="jobsList"></div>
+        </section>
+      </div>
+
+      <!-- Right: AWS Boto3 Diagnostics & SNS Alert Console -->
+      <div>
+        <section class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <h2 class="panel-title" style="margin:0;">AWS Boto3 Integration Monitor</h2>
+            <button id="refreshAwsBtn" class="btn btn-ghost btn-sm">Refresh</button>
+          </div>
+          <div id="awsStatusBox">Loading AWS diagnostics...</div>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel-title">Amazon SNS Recruiter Notification Center</h2>
+          <p style="font-size:0.86rem;color:var(--muted);margin-bottom:12px;">
+            Test your <code>SNS_TOPIC_ARN</code> integration. Real notifications are also dispatched automatically when a candidate scores &ge; 75% or is Shortlisted.
+          </p>
+          <div style="display:flex;gap:10px;margin-bottom:14px;">
+            <input type="text" id="snsTestMsg" placeholder="Optional custom alert message..." style="margin:0;" />
+            <button id="sendSnsBtn" class="btn btn-primary" style="white-space:nowrap;">Send SNS Test</button>
+          </div>
+          <div id="snsLogList"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const token = localStorage.getItem("jwt_token");
+    function esc(val) {
+      return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+    async function apiFetch(url, options = {}) {
+      options.headers = { ...(options.headers || {}), ...(token ? { Authorization: "Bearer " + token } : {}) };
+      const res = await fetch(url, options);
+      if (res.status === 401) { window.location.href = "/login"; throw new Error("Unauthorized"); }
+      return res;
+    }
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      await fetch("/api/auth/logout", { method: "POST" });
+      localStorage.removeItem("jwt_token");
+      window.location.href = "/login";
+    });
+
+    async function loadJobs() {
+      const res = await apiFetch("/api/jobs");
+      const data = await res.json();
+      const list = document.getElementById("jobsList");
+      const jobs = data.jobs || [];
+      if (!jobs.length) {
+        list.innerHTML = '<p style="color:#94a3b8;">No jobs defined yet.</p>';
+        return;
+      }
+      list.innerHTML = jobs.map(j => `
+        <div class="job-item">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+            <div>
+              <strong>${esc(j.title)}</strong>
+              <div style="font-size:0.8rem;color:#94a3b8;">${esc(j.department)} &bull; ${esc(j.min_experience)}+ yrs min</div>
+            </div>
+            <button class="btn btn-danger btn-sm del-job" data-id="${esc(j.job_id)}">Delete</button>
+          </div>
+          <p style="font-size:0.84rem;color:#cbd5e1;margin:8px 0;">${esc(j.description || "")}</p>
+          <div>${(j.required_skills || []).map(s => `<span class="tag">${esc(s)}</span>`).join("")}</div>
+        </div>
+      `).join("");
+
+      document.querySelectorAll(".del-job").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          await apiFetch(`/api/jobs/${btn.dataset.id}`, { method: "DELETE" });
+          loadJobs();
+        });
+      });
+    }
+
+    document.getElementById("jobForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const res = await apiFetch("/api/jobs", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: document.getElementById("jobTitle").value.trim(),
+          department: document.getElementById("jobDept").value.trim(),
+          min_experience: Number(document.getElementById("jobExp").value || 1),
+          required_skills: document.getElementById("jobReqSkills").value,
+          preferred_skills: document.getElementById("jobPrefSkills").value,
+          description: document.getElementById("jobDesc").value.trim()
+        })
+      });
+      if (res.ok) {
+        document.getElementById("jobForm").reset();
+        loadJobs();
+      }
+    });
+
+    async function loadAwsStatus() {
+      const res = await apiFetch("/api/aws/status");
+      const d = await res.json();
+      const tbls = d.dynamodb?.tables || {};
+      const tStats = d.dynamodb?.table_statuses || {};
+
+      document.getElementById("awsStatusBox").innerHTML = `
+        <div class="status-row"><span>Active Storage Mode</span><span class="${d.storage_mode === 'aws' ? 'pill-ok' : 'pill-warn'}">${d.storage_mode.toUpperCase()}</span></div>
+        <div class="status-row"><span>AWS Region / EC2 Host</span><span>${d.region} / <code>${d.ec2_hostname}</code></span></div>
+        <div class="status-row"><span>AWS IAM Identity</span><span>${d.iam?.authenticated ? `<span class="pill-ok">${d.iam.identity_type}</span>` : '<span class="pill-warn">Not Attached (Local Mode)</span>'}</span></div>
+        <div class="status-row"><span>Amazon S3 Pre-Signed Bucket</span><span>${d.s3?.configured ? `<code>${d.s3.bucket}</code>` : '<span class="pill-warn">Not Configured</span>'}</span></div>
+        <div class="status-row"><span>Amazon SNS Topic</span><span>${d.sns?.configured ? `<span class="pill-ok">Configured</span>` : '<span class="pill-warn">Simulated Log Mode</span>'}</span></div>
+        <div style="margin-top:12px;">
+          <strong style="font-size:0.85rem;">DynamoDB Tables (Boto3):</strong>
+          ${Object.entries(tbls).map(([k, name]) => `
+            <div class="status-row" style="font-size:0.82rem;">
+              <span><code>${name}</code> (${k})</span>
+              <span>${tStats[k] ? `<span class="pill-ok">${tStats[k]}</span>` : '<span class="pill-warn">Local JSON Fallback</span>'}</span>
+            </div>
+          `).join("")}
+        </div>
+      `;
+
+      const logs = d.sns_logs || [];
+      document.getElementById("snsLogList").innerHTML = logs.length
+        ? logs.map(ev => `
+            <div class="job-item" style="font-size:0.82rem;">
+              <div style="display:flex;justify-content:space-between;">
+                <strong>${esc(ev.subject)}</strong>
+                <span class="${ev.delivered ? 'pill-ok' : 'pill-warn'}">${ev.delivered ? 'SNS Delivered' : 'Simulated'}</span>
+              </div>
+              <div style="color:#94a3b8;margin-top:4px;white-space:pre-line;">${esc(ev.message)}</div>
+              <div style="color:#64748b;margin-top:4px;">${esc(ev.timestamp)}</div>
+            </div>
+          `).join("")
+        : '<p style="color:#94a3b8;font-size:0.85rem;">No SNS events logged yet. Click "Send SNS Test" above.</p>';
+    }
+
+    document.getElementById("refreshAwsBtn").addEventListener("click", loadAwsStatus);
+    document.getElementById("sendSnsBtn").addEventListener("click", async () => {
+      await apiFetch("/api/aws/test-sns", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: document.getElementById("snsTestMsg").value.trim() })
+      });
+      document.getElementById("snsTestMsg").value = "";
+      loadAwsStatus();
+    });
+
+    loadJobs();
+    loadAwsStatus();
+  </script>
+</body>
+</html>

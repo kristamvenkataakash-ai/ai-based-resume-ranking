@@ -1,0 +1,421 @@
+{
+  "users": [
+    {
+      "user_id": "usr-demo-recruiter",
+      "email": "recruiter@talentai.cloud",
+      "full_name": "Ananya Sharma (Lead Recruiter)",
+      "role": "Lead Technical Recruiter",
+      "password_hash": "$2b$12$4SkagvQcMudfJu8yuuAC4e/BcN0DGzbs2XvJF9AMItxGAToTIDEHS",
+      "created_at": "2026-12-16T09:20:10Z"
+    }
+  ],
+  "jobs": [
+    {
+      "job_id": "job-aws-cloud-eng",
+      "title": "AWS Cloud & Python Backend Engineer",
+      "department": "Cloud Platform",
+      "required_skills": [
+        "Python",
+        "AWS",
+        "Flask",
+        "DynamoDB",
+        "Docker",
+        "REST API"
+      ],
+      "preferred_skills": [
+        "Lambda",
+        "S3",
+        "SNS",
+        "IAM",
+        "CI/CD",
+        "Terraform"
+      ],
+      "min_experience": 3,
+      "description": "Design scalable serverless and Flask/Boto3 microservices on AWS using DynamoDB, S3, SNS, and EC2.",
+      "status": "Open",
+      "created_by": "recruiter@talentai.cloud",
+      "created_at": "2026-12-16T09:20:10Z"
+    },
+    {
+      "job_id": "job-fullstack-ai",
+      "title": "Full-Stack AI Web Developer",
+      "department": "Product Engineering",
+      "required_skills": [
+        "JavaScript",
+        "React",
+        "Python",
+        "HTML",
+        "CSS",
+        "SQL"
+      ],
+      "preferred_skills": [
+        "Tailwind CSS",
+        "TypeScript",
+        "AWS",
+        "FastAPI",
+        "NLP"
+      ],
+      "min_experience": 2,
+      "description": "Build responsive AI-driven web applications with modern frontend UI and intelligent Python APIs.",
+      "status": "Open",
+      "created_by": "recruiter@talentai.cloud",
+      "created_at": "2026-12-16T09:20:10Z"
+    },
+    {
+      "job_id": "job-ml-data-eng",
+      "title": "Machine Learning & NLP Engineer",
+      "department": "Applied AI",
+      "required_skills": [
+        "Python",
+        "Machine Learning",
+        "NLP",
+        "Scikit-learn",
+        "SQL",
+        "Pandas"
+      ],
+      "preferred_skills": [
+        "PyTorch",
+        "TensorFlow",
+        "AWS",
+        "Docker",
+        "Kubernetes"
+      ],
+      "min_experience": 3,
+      "description": "Develop resume parsing, entity extraction, and semantic ranking pipelines in production.",
+      "status": "Open",
+      "created_by": "recruiter@talentai.cloud",
+      "created_at": "2026-12-16T09:20:10Z"
+    }
+  ],
+  "candidates": [
+    {
+      "candidate_id": "cand-1ebfa4db71",
+      "job_id": "job-aws-cloud-eng",
+      "job_title": "AWS Cloud & Python Backend Engineer",
+      "filename": "Priya_Nair_Resume.txt",
+      "s3_key": "resumes/job-aws-cloud-eng/Priya_Nair_Resume.txt",
+      "status": "Shortlisted",
+      "uploaded_by": "recruiter@talentai.cloud",
+      "created_at": "2026-12-16T09:20:10Z",
+      "raw_excerpt": "Priya Nair\nEmail: priya.nair@cloudmail.dev | Phone: +91 98450 22110\nSummary: Senior Backend & Cloud Engineer with 5+ years of experience building scalable REST API microservices on AWS.\nEducation: B.Tech in Computer Science\nExperience:\n- Cloud Backend Engineer (2021 - Present): Architected Python Flask and AWS Lambda APIs integrated with DynamoDB, S3 pre-signed URLs, Amazon SNS alerts, and IAM least-privilege policies. Containerized services with Docker and automated CI/CD deployments on EC2.\nSkills: Python, AWS, Flask, DynamoDB, S3, SNS, IAM, Lambda, Docker, REST API, Git, Linux, PostgreSQL",
+      "name": "Priya Nair",
+      "email": "priya.nair@cloudmail.dev",
+      "phone": "+91 98450 2211",
+      "experience_years": 5.0,
+      "education": "Bachelor's Degree",
+      "skills": [
+        "Python",
+        "Flask",
+        "AWS",
+        "DynamoDB",
+        "SNS",
+        "S3",
+        "EC2",
+        "IAM",
+        "Lambda",
+        "PostgreSQL",
+        "Docker",
+        "CI/CD",
+        "Git",
+        "Linux",
+        "REST API",
+        "Microservices"
+      ],
+      "ai_score": 96.7,
+      "rank_tier": "Top Match",
+      "matched_skills": [
+        "Python",
+        "AWS",
+        "Flask",
+        "DynamoDB",
+        "Docker",
+        "REST API",
+        "Lambda",
+        "S3",
+        "SNS",
+        "IAM",
+        "CI/CD"
+      ],
+      "missing_skills": [],
+      "score_breakdown": {
+        "required_skills_pts": 50.0,
+        "preferred_skills_pts": 16.7,
+        "experience_pts": 20.0,
+        "profile_pts": 10.0
+      },
+      "ai_summary": "Matched 6/6 required skills (Python, AWS, Flask, DynamoDB, Docker) | 5.0 yrs experience vs 3+ yrs target | Covers all core required skills"
+    },
+    {
+      "candidate_id": "cand-185ba8d035",
+      "job_id": "job-aws-cloud-eng",
+      "job_title": "AWS Cloud & Python Backend Engineer",
+      "filename": "Rohan_Verma_CV.txt",
+      "s3_key": "resumes/job-aws-cloud-eng/Rohan_Verma_CV.txt",
+      "status": "New",
+      "uploaded_by": "recruiter@talentai.cloud",
+      "created_at": "2026-12-16T09:20:10Z",
+      "raw_excerpt": "Rohan Verma\nEmail: rohan.verma@devbox.io | Phone: +91 97112 44321\nSummary: Backend Developer with 3 years of experience in Python, Flask, and cloud deployments.\nEducation: B.E. in Information Technology\nExperience:\n- Software Engineer (2023 - Present): Built internal REST API tools using Python, Flask, MySQL, and Docker. Deployed applications on AWS EC2 and configured S3 storage buckets.\nSkills: Python, Flask, AWS, S3, Docker, REST API, MySQL, Git, CI/CD",
+      "name": "Rohan Verma",
+      "email": "rohan.verma@devbox.io",
+      "phone": "+91 97112 4432",
+      "experience_years": 3.0,
+      "education": "Bachelor's Degree",
+      "skills": [
+        "Python",
+        "Flask",
+        "AWS",
+        "S3",
+        "EC2",
+        "MySQL",
+        "Docker",
+        "CI/CD",
+        "Git",
+        "REST API"
+      ],
+      "ai_score": 78.3,
+      "rank_tier": "Strong Fit",
+      "matched_skills": [
+        "Python",
+        "AWS",
+        "Flask",
+        "Docker",
+        "REST API",
+        "S3",
+        "CI/CD"
+      ],
+      "missing_skills": [
+        "DynamoDB"
+      ],
+      "score_breakdown": {
+        "required_skills_pts": 41.7,
+        "preferred_skills_pts": 6.7,
+        "experience_pts": 20.0,
+        "profile_pts": 10.0
+      },
+      "ai_summary": "Matched 5/6 required skills (Python, AWS, Flask, Docker, REST API) | 3.0 yrs experience vs 3+ yrs target | Missing: DynamoDB"
+    },
+    {
+      "candidate_id": "cand-1726dd660b",
+      "job_id": "job-fullstack-ai",
+      "job_title": "Full-Stack AI Web Developer",
+      "filename": "Meera_Krishnan_Resume.txt",
+      "s3_key": "resumes/job-fullstack-ai/Meera_Krishnan_Resume.txt",
+      "status": "Interview",
+      "uploaded_by": "recruiter@talentai.cloud",
+      "created_at": "2026-12-16T09:20:10Z",
+      "raw_excerpt": "Meera Krishnan\nEmail: meera.k@webcraft.ai | Phone: +91 99001 77889\nSummary: Full-Stack AI Engineer with 4 years of experience delivering React, JavaScript, and Python web platforms.\nEducation: M.Tech in Software Systems\nExperience:\n- Full-Stack Developer (2022 - Present): Led frontend development with React, TypeScript, Tailwind CSS, HTML, and CSS, connected to Python FastAPI and SQL backends on AWS. Built NLP document summarization widgets.\nSkills: JavaScript, React, TypeScript, Tailwind CSS, HTML, CSS, Python, FastAPI, SQL, AWS, NLP, Git",
+      "name": "Meera Krishnan",
+      "email": "meera.k@webcraft.ai",
+      "phone": "+91 99001 7788",
+      "experience_years": 4.0,
+      "education": "Master's Degree",
+      "skills": [
+        "Python",
+        "FastAPI",
+        "AWS",
+        "JavaScript",
+        "TypeScript",
+        "React",
+        "HTML",
+        "CSS",
+        "Tailwind CSS",
+        "SQL",
+        "Git",
+        "NLP"
+      ],
+      "ai_score": 100.0,
+      "rank_tier": "Top Match",
+      "matched_skills": [
+        "JavaScript",
+        "React",
+        "Python",
+        "HTML",
+        "CSS",
+        "SQL",
+        "Tailwind CSS",
+        "TypeScript",
+        "AWS",
+        "FastAPI",
+        "NLP"
+      ],
+      "missing_skills": [],
+      "score_breakdown": {
+        "required_skills_pts": 50.0,
+        "preferred_skills_pts": 20.0,
+        "experience_pts": 20.0,
+        "profile_pts": 10.0
+      },
+      "ai_summary": "Matched 6/6 required skills (JavaScript, React, Python, HTML, CSS) | 4.0 yrs experience vs 2+ yrs target | Covers all core required skills"
+    },
+    {
+      "candidate_id": "cand-7ad4bb87db",
+      "job_id": "job-ml-data-eng",
+      "job_title": "Machine Learning & NLP Engineer",
+      "filename": "Aarav_Patel_Resume.txt",
+      "s3_key": "resumes/job-ml-data-eng/Aarav_Patel_Resume.txt",
+      "status": "Shortlisted",
+      "uploaded_by": "recruiter@talentai.cloud",
+      "created_at": "2026-12-16T09:20:10Z",
+      "raw_excerpt": "Aarav Patel\nEmail: aarav.patel@ailabs.in | Phone: +91 98223 55678\nSummary: Machine Learning Engineer with 4+ years specializing in NLP, information extraction, and ranking models.\nEducation: Master of Science in Data Science\nExperience:\n- ML Engineer (2022 - Present): Designed candidate-job matching pipelines in Python using Scikit-learn, PyTorch, Pandas, and NLP transformers. Optimized inference latency by 38% using Docker on AWS.\nSkills: Python, Machine Learning, NLP, Scikit-learn, PyTorch, Pandas, SQL, AWS, Docker, Git",
+      "name": "Aarav Patel",
+      "email": "aarav.patel@ailabs.in",
+      "phone": "+91 98223 5567",
+      "experience_years": 4.0,
+      "education": "Master's Degree",
+      "skills": [
+        "Python",
+        "AWS",
+        "SQL",
+        "Docker",
+        "Git",
+        "Machine Learning",
+        "NLP",
+        "Scikit-learn",
+        "PyTorch",
+        "Pandas"
+      ],
+      "ai_score": 92.0,
+      "rank_tier": "Top Match",
+      "matched_skills": [
+        "Python",
+        "Machine Learning",
+        "NLP",
+        "Scikit-learn",
+        "SQL",
+        "Pandas",
+        "PyTorch",
+        "AWS",
+        "Docker"
+      ],
+      "missing_skills": [],
+      "score_breakdown": {
+        "required_skills_pts": 50.0,
+        "preferred_skills_pts": 12.0,
+        "experience_pts": 20.0,
+        "profile_pts": 10.0
+      },
+      "ai_summary": "Matched 6/6 required skills (Python, Machine Learning, NLP, Scikit-learn, SQL) | 4.0 yrs experience vs 3+ yrs target | Covers all core required skills"
+    },
+    {
+      "candidate_id": "cand-4f7632b286",
+      "job_id": "job-aws-cloud-eng",
+      "job_title": "AWS Cloud & Python Backend Engineer",
+      "filename": "Karan_Malhotra_Resume.txt",
+      "s3_key": "resumes/job-aws-cloud-eng/Karan_Malhotra_Resume.txt",
+      "status": "New",
+      "uploaded_by": "recruiter@talentai.cloud",
+      "created_at": "2026-12-16T09:20:10Z",
+      "raw_excerpt": "Karan Malhotra\nEmail: karan.m@freshgrad.com | Phone: +91 91234 56780\nSummary: Computer Science graduate with 1 year of internship experience in web development and basic Python scripting.\nEducation: B.Sc. in Computer Science\nExperience:\n- Web Intern (2025 - 2026): Built college project pages using HTML, CSS, JavaScript, and Python scripts.\nSkills: Python, HTML, CSS, JavaScript, Git, SQL",
+      "name": "Karan Malhotra",
+      "email": "karan.m@freshgrad.com",
+      "phone": "+91 91234 5678",
+      "experience_years": 1.0,
+      "education": "Bachelor's Degree",
+      "skills": [
+        "Python",
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "SQL",
+        "Git"
+      ],
+      "ai_score": 25.0,
+      "rank_tier": "Low Match",
+      "matched_skills": [
+        "Python"
+      ],
+      "missing_skills": [
+        "AWS",
+        "Flask",
+        "DynamoDB",
+        "Docker",
+        "REST API"
+      ],
+      "score_breakdown": {
+        "required_skills_pts": 8.3,
+        "preferred_skills_pts": 0.0,
+        "experience_pts": 6.7,
+        "profile_pts": 10.0
+      },
+      "ai_summary": "Matched 1/6 required skills (Python) | 1.0 yrs experience vs 3+ yrs target | Missing: AWS, Flask, DynamoDB, Docker"
+    }
+  ],
+  "history": [
+    {
+      "upload_id": "upl-2ac5afc44d",
+      "candidate_id": "cand-1ebfa4db71",
+      "candidate_name": "Priya Nair",
+      "job_id": "job-aws-cloud-eng",
+      "job_title": "AWS Cloud & Python Backend Engineer",
+      "filename": "Priya_Nair_Resume.txt",
+      "storage_mode": "local-seed",
+      "s3_key": "resumes/job-aws-cloud-eng/Priya_Nair_Resume.txt",
+      "ai_score": 96.7,
+      "rank_tier": "Top Match",
+      "processing_status": "Analyzed",
+      "uploaded_by": "recruiter@talentai.cloud",
+      "uploaded_at": "2026-12-16T09:20:10Z"
+    },
+    {
+      "upload_id": "upl-ebc1cc6b66",
+      "candidate_id": "cand-185ba8d035",
+      "candidate_name": "Rohan Verma",
+      "job_id": "job-aws-cloud-eng",
+      "job_title": "AWS Cloud & Python Backend Engineer",
+      "filename": "Rohan_Verma_CV.txt",
+      "storage_mode": "local-seed",
+      "s3_key": "resumes/job-aws-cloud-eng/Rohan_Verma_CV.txt",
+      "ai_score": 78.3,
+      "rank_tier": "Strong Fit",
+      "processing_status": "Analyzed",
+      "uploaded_by": "recruiter@talentai.cloud",
+      "uploaded_at": "2026-12-16T09:20:10Z"
+    },
+    {
+      "upload_id": "upl-8bdb239b67",
+      "candidate_id": "cand-1726dd660b",
+      "candidate_name": "Meera Krishnan",
+      "job_id": "job-fullstack-ai",
+      "job_title": "Full-Stack AI Web Developer",
+      "filename": "Meera_Krishnan_Resume.txt",
+      "storage_mode": "local-seed",
+      "s3_key": "resumes/job-fullstack-ai/Meera_Krishnan_Resume.txt",
+      "ai_score": 100.0,
+      "rank_tier": "Top Match",
+      "processing_status": "Analyzed",
+      "uploaded_by": "recruiter@talentai.cloud",
+      "uploaded_at": "2026-12-16T09:20:10Z"
+    },
+    {
+      "upload_id": "upl-c1eead8c16",
+      "candidate_id": "cand-7ad4bb87db",
+      "candidate_name": "Aarav Patel",
+      "job_id": "job-ml-data-eng",
+      "job_title": "Machine Learning & NLP Engineer",
+      "filename": "Aarav_Patel_Resume.txt",
+      "storage_mode": "local-seed",
+      "s3_key": "resumes/job-ml-data-eng/Aarav_Patel_Resume.txt",
+      "ai_score": 92.0,
+      "rank_tier": "Top Match",
+      "processing_status": "Analyzed",
+      "uploaded_by": "recruiter@talentai.cloud",
+      "uploaded_at": "2026-12-16T09:20:10Z"
+    },
+    {
+      "upload_id": "upl-747c0be31a",
+      "candidate_id": "cand-4f7632b286",
+      "candidate_name": "Karan Malhotra",
+      "job_id": "job-aws-cloud-eng",
+      "job_title": "AWS Cloud & Python Backend Engineer",
+      "filename": "Karan_Malhotra_Resume.txt",
+      "storage_mode": "local-seed",
+      "s3_key": "resumes/job-aws-cloud-eng/Karan_Malhotra_Resume.txt",
+      "ai_score": 25.0,
+      "rank_tier": "Low Match",
+      "processing_status": "Analyzed",
+      "uploaded_by": "recruiter@talentai.cloud",
+      "uploaded_at": "2026-12-16T09:20:10Z"
+    }
+  ],
+  "sns_logs": []
+}
